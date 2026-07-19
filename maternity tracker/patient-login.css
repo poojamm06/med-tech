@@ -1,0 +1,619 @@
+/* ================================================================
+   MindPulse – Maternity Tracker
+   Patient Login Page — Minimal Premium Stylesheet
+   Inspired by Apple HIG & Microsoft Fluent Design
+   ================================================================ */
+
+:root {
+  /* Colors */
+  --bg-color: #F8FAFC;
+  --card-color: #FFFFFF;
+  --primary-blue: #2563EB;
+  --primary-blue-hover: #1D4ED8;
+  --text-color: #111827;
+  --text-secondary: #6B7280;
+  --border-color: #E5E7EB;
+  --border-hover: #CBD5E1;
+  --border-focus: #2563EB;
+
+  /* Validation Colors */
+  --color-error: #EF4444;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #FECACA;
+  --color-success: #10B981;
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #A7F3D0;
+
+  /* Typography */
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --radius-input: 12px;
+  --radius-button: 14px;
+  --radius-card: 20px;
+  --radius-sm: 8px;
+  
+  /* Shadows & Glows */
+  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 20px 40px -10px rgba(0, 0, 0, 0.03);
+  --shadow-input-focus: 0 0 0 4px rgba(37, 99, 235, 0.10);
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Settings */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 24px;
+}
+
+/* Screen Wrapper */
+.page-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  animation: pageFadeIn var(--transition-normal) ease-out;
+}
+
+/* Card Design */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--card-color);
+  border-radius: var(--radius-card);
+  padding: 48px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.login-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.06), 0 25px 50px -10px rgba(0, 0, 0, 0.04);
+}
+
+/* Header & Logos */
+.card-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-circle span {
+  color: #FFFFFF;
+  font-size: 24px;
+  font-variation-settings: 'FILL' 1;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.app-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+}
+
+.app-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--text-color);
+  line-height: 1.15;
+}
+
+.card-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Form Styles */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 20px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 2;
+  transition: color var(--transition-fast);
+}
+
+.field-input {
+  width: 100%;
+  height: 56px;
+  padding: 22px 48px 6px 48px;
+  border-radius: var(--radius-input);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-color);
+  font-family: var(--font-family);
+  font-size: 15px;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color var(--transition-fast), 
+              box-shadow var(--transition-fast), 
+              background-color var(--transition-fast);
+}
+
+.field-input::placeholder {
+  color: transparent;
+}
+
+/* Floating Labels */
+.field-label {
+  position: absolute;
+  left: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all var(--transition-fast);
+  z-index: 2;
+}
+
+.field-input:focus ~ .field-icon {
+  color: var(--primary-blue);
+}
+
+.field-input:focus + .field-label,
+.field-input:not(:placeholder-shown) + .field-label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.field-input:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-input-focus);
+  background-color: var(--card-color);
+}
+
+/* Field Error States */
+.field-input.has-error {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+}
+
+.field-input.has-error ~ .field-icon {
+  color: var(--color-error);
+}
+
+.field-input.has-error + .field-label {
+  color: var(--color-error);
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--color-error);
+  font-weight: 500;
+  padding-left: 4px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.field-error.visible {
+  opacity: 1;
+  max-height: 24px;
+  margin-top: 2px;
+}
+
+/* Toggle Password Visibility Icon Button */
+.btn-toggle-pw {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  z-index: 2;
+  transition: color var(--transition-fast);
+}
+
+.btn-toggle-pw:hover {
+  color: var(--primary-blue);
+}
+
+.btn-toggle-pw span {
+  font-size: 20px;
+}
+
+/* Options Bar */
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-wrap input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  background-color: var(--card-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.checkbox-tick {
+  font-size: 15px;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0);
+  transition: all var(--transition-fast);
+}
+
+.checkbox-wrap input:checked + .checkbox-box {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.checkbox-wrap input:checked + .checkbox-box .checkbox-tick {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox-wrap:hover .checkbox-box {
+  border-color: var(--primary-blue);
+}
+
+.checkbox-label-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.link-forgot {
+  font-size: 14px;
+  color: var(--primary-blue);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.link-forgot:hover {
+  color: var(--primary-blue-hover);
+  text-decoration: underline;
+}
+
+/* Button UI */
+.btn-login {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-button);
+  border: none;
+  background-color: var(--primary-blue);
+  color: #FFFFFF;
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-login:hover {
+  background-color: var(--primary-blue-hover);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-login:active {
+  transform: scale(0.99);
+}
+
+.btn-login:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-login-spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #FFFFFF;
+  animation: spinner-spin 0.7s linear infinite;
+}
+
+.btn-login.is-loading .btn-login-spinner {
+  display: inline-block;
+}
+
+@keyframes spinner-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Divider styling */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.or-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+
+.or-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+/* Google Sign-in button */
+.btn-google {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-button);
+  border: 1.5px solid var(--border-color);
+  background-color: var(--card-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-google:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-color);
+}
+
+.btn-google:active {
+  transform: scale(0.99);
+}
+
+/* Register link prompt */
+.register-row {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.link-register {
+  color: var(--primary-blue);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.link-register:hover {
+  color: var(--primary-blue-hover);
+  text-decoration: underline;
+}
+
+/* Toast Notifications */
+.toast {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  transition: all var(--transition-normal);
+}
+
+.toast--hidden {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  transform: translateY(-8px);
+}
+
+.toast--visible {
+  opacity: 1;
+  max-height: 80px;
+  transform: translateY(0);
+}
+
+.toast--error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error-border);
+}
+
+.toast--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
+}
+
+/* Footer Info */
+.login-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-link {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--primary-blue);
+}
+
+.footer-dot {
+  color: var(--border-color);
+  font-size: 14px;
+}
+
+.footer-copy {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* Page Animations */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+  animation: inputShake 0.4s ease-in-out;
+}
+
+/* Media Queries */
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+  .login-card {
+    padding: 32px 24px;
+    gap: 24px;
+  }
+  .card-title {
+    font-size: 30px;
+  }
+  .options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindPulse | Pregnancy Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#006b5f",
+                        "secondary-fixed-dim": "#59dbc7",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#395ca6",
+                        "inverse-primary": "#b0c6ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-surface": "#111c2c",
+                        "on-primary-fixed": "#001945",
+                        "primary-container": "#00337c",
+                        "on-primary-fixed-variant": "#1c448c",
+                        "surface-container": "#e7eeff",
+                        "outline": "#747782",
+                        "surface-variant": "#d8e3fa",
+                        "surface-container-high": "#dee8ff",
+                        "primary-fixed": "#d9e2ff",
+                        "primary": "#001f51",
+                        "inverse-surface": "#263142",
+                        "background": "#f9f9ff",
+                        "on-secondary-fixed-variant": "#005047",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#171c1f",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d8e3fa",
+                        "surface-dim": "#cfdaf1",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#434651",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#79f7e3",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "outline-variant": "#c4c6d3",
+                        "secondary-container": "#76f4e0",
+                        "on-tertiary-fixed-variant": "#43474b",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#9ca1a5",
+                        "on-secondary-fixed": "#00201c",
+                        "tertiary-container": "#33383b",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-secondary-container": "#006f63",
+                        "tertiary": "#1e2326",
+                        "on-background": "#111c2c",
+                        "tertiary-fixed-dim": "#c3c7cb",
+                        "tertiary-fixed": "#dfe3e7",
+                        "on-primary-container": "#7d9fee"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "base": "8px",
+                        "container-padding-mobile": "16px",
+                        "container-padding-desktop": "32px",
+                        "section-gap": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            color: #111c2c;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+        .sidebar-active {
+            position: relative;
+        }
+        .sidebar-active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background-color: #001f51;
+            border-radius: 4px 0 0 4px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d8e3fa;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Persistent Sidebar Navigation -->
+<aside class="hidden md:flex flex-col w-72 bg-surface-container-lowest h-screen fixed left-0 border-r border-outline-variant z-50">
+<div class="px-8 py-10">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">MindPulse</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<!-- Home (Active) -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container transition-all group sidebar-active" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Timeline -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 transition-all group" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm">Timeline</span>
+</a>
+<!-- Medical -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 transition-all group" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-label-sm text-label-sm">Medical</span>
+</a>
+<!-- Reports -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 transition-all group" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+<!-- Appointments -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 transition-all group" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-label-sm">Appointments</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-surface-container-low p-4 rounded-2xl flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional studio headshot of a radiant pregnant woman smiling gently, wearing a soft pastel blue maternity dress. The lighting is bright and high-key, emphasizing a serene healthcare environment with a clean white background. The style is modern corporate, focusing on warmth and health." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV0tbohG3N0ftQ3tui0jP_WbJRd3smGq-hS8rLod1PA9ye5ZWdqHUQS2PWCjMcnFoVej8yjW7xEwxjtENTbPvSF1FFiULF7CcC-LdNrPgweiJugEnsJsgnSHRltgDH04IfSZXE_o1cv-y28YCtgZlabvsaar16NdykwWuy7q7aRFilpdUAJ8ykukKqW3OfGPNHRC8TkVLZ7OnXznA2P7QUTA61WA_-HYFuWG9-Sn_hMilsVQgLP07FbQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface truncate">Sarah Mitchell</p>
+<p class="text-[11px] text-outline truncate">Week 7 • Profile</p>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary">settings</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-72 min-h-screen pb-20">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center h-16 px-container-padding-desktop bg-surface/80 backdrop-blur-md sticky top-0 z-40">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Dashboard</h2>
+<p class="text-label-sm text-outline">Welcome back, Sarah</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-variant transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-full font-label-sm text-label-sm flex items-center gap-2 hover:opacity-90 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Log Symptom
+                </button>
+</div>
+</header>
+<div class="px-container-padding-desktop py-8 max-w-[1400px] mx-auto space-y-8">
+<!-- Hero Grid: Essential Pregnancy Details -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Pregnancy Progress Card -->
+<div class="glass-card p-6 rounded-3xl flex flex-col justify-between group hover:border-primary/20 transition-all cursor-default">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm text-secondary font-bold bg-secondary-container/30 px-3 py-1 rounded-full uppercase tracking-wider">Week 7</span>
+<span class="material-symbols-outlined text-secondary">child_care</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Pregnancy Progress</h3>
+<p class="text-label-sm text-outline mb-4">Size: Blueberry</p>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 17.5%;"></div>
+</div>
+<p class="text-[11px] text-secondary mt-2 font-semibold">17.5% Complete • 231 Days to go</p>
+</div>
+</div>
+<!-- Next Visit Card -->
+<div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm text-primary font-bold bg-primary-fixed/30 px-3 py-1 rounded-full uppercase tracking-wider">Upcoming</span>
+<span class="material-symbols-outlined text-primary">event</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Next Visit</h3>
+<p class="text-label-sm text-outline mb-2">First Trimester Ultrasound</p>
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-body-md">Oct 24, 10:30 AM</span>
+</div>
+</div>
+</div>
+<!-- Primary Consultant Card -->
+<div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm text-on-tertiary-fixed-variant font-bold bg-tertiary-fixed/50 px-3 py-1 rounded-full uppercase tracking-wider">Obstetrician</span>
+<span class="material-symbols-outlined text-tertiary">medical_information</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-2xl overflow-hidden bg-primary-fixed-dim">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a senior female obstetrician with a warm, empathetic expression. She is wearing white clinical attire with a stethoscope around her neck. The setting is a bright, modern medical office with soft teal accents and professional lighting. The style is crisp, clean, and highly trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA25Q-WiHIKcxa0ErXyx-89LU4jpQsvU4re4UE3zuuYEKOZHl90swPNBCY9HxoC1k622jbgPX2peOjCd5BeLNs5aOngJ5ztnmHfau7tEi1mYTC7K-Nm2Qi2M0bxe2y9CxSKWyahHht83dcr57derFWkr2t_I9nzS83bvRADuXIaG5tyItxDkW_DhHoDI_U6IfstkRe88XyRGkpWSssf2njGaYzB3P5ic-_9ebvfpXvypQbZ87JOg43HZg"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary leading-tight">Dr. Elena Ross</h3>
+<p class="text-label-sm text-outline">St. Mary's Hospital</p>
+</div>
+</div>
+</div>
+<!-- Blood Details Card -->
+<div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="text-label-sm text-error font-bold bg-error-container/30 px-3 py-1 rounded-full uppercase tracking-wider">Health Profile</span>
+<span class="material-symbols-outlined text-error">bloodtype</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Blood Details</h3>
+<div class="flex gap-4">
+<div>
+<p class="text-[11px] text-outline uppercase font-bold tracking-widest">Type</p>
+<p class="text-body-lg font-bold text-primary">A Rh+</p>
+</div>
+<div>
+<p class="text-[11px] text-outline uppercase font-bold tracking-widest">Hb Level</p>
+<p class="text-body-lg font-bold text-primary">12.4 g/dL</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mid Section: Video Consultation & Analysis -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Video Consultation (Large Area) -->
+<div class="lg:col-span-2 relative overflow-hidden rounded-[32px] bg-primary group shadow-xl">
+<!-- Dynamic Background -->
+
+<div class="relative z-10 p-10 h-full flex flex-col justify-between min-h-[380px]">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-on-secondary rounded-full text-label-sm mb-6 pulse-animation">
+<span class="w-2 h-2 rounded-full bg-white"></span>
+                                Now Live
+                            </div>
+<h2 class="font-headline-lg text-headline-lg text-white max-w-md mb-4">Join Your Prenatal Video Consultation</h2>
+<p class="text-primary-fixed/80 text-body-lg max-w-sm">Dr. Ross is waiting to discuss your latest ultrasound results and nutrition plan.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-white text-primary px-8 py-4 rounded-2xl font-bold flex items-center gap-3 hover:bg-secondary-container transition-colors shadow-lg active:scale-95 duration-200">
+<span class="material-symbols-outlined">videocam</span>
+                                Enter Room
+                            </button>
+<button class="bg-primary-container text-white px-8 py-4 rounded-2xl font-bold flex items-center gap-3 border border-outline/20 hover:bg-primary/80 transition-colors">
+<span class="material-symbols-outlined">info</span>
+                                View Agenda
+                            </button>
+</div>
+</div>
+<!-- Aesthetic Visual Element -->
+<div class="absolute right-0 bottom-0 w-1/3 h-full overflow-hidden opacity-30 group-hover:opacity-50 transition-opacity pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D abstract representation of DNA helices and floating organic spheres in calming shades of teal and navy. The background is dark and sophisticated with soft light particles. This visual represents advanced medical science and prenatal monitoring in a high-end corporate healthcare aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrjIUa-9R_AgM2DCN2yCHkafmyfDzA105JF-y5S8YmoEuOw-LUqSH_xHqHjImdsRxOIWQN_uYEYybLDJvkmPHCuiKjNe9fwbbuoCzMKl2r6P_A-CsbFzXXGC60F4_v9HBaIoDQd7eWf3CnlqIfqsRHL0EronH2KEb590hyoOh-wXh_7Cbleda6h3UnfFLfefm0FHRhenKTJ19aRhz3BL9sLvdqa-N54UUIQJYsDEVCanlNGLAPY8UP3g"/>
+</div>
+</div>
+<!-- Recent Reports Column -->
+<div class="bg-surface-container-low rounded-[32px] p-8 flex flex-col border border-outline-variant/30">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-primary">Recent Reports</h3>
+<a class="text-label-sm text-secondary font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-2">
+<!-- Report 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 text-secondary flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1">
+<h4 class="text-label-sm font-bold text-primary">Routine Blood Panel</h4>
+<p class="text-[11px] text-outline">Oct 12, 2023 • 2.4 MB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">download</span>
+</div>
+</div>
+<!-- Report 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">biotech</span>
+</div>
+<div class="flex-1">
+<h4 class="text-label-sm font-bold text-primary">NIPT Screening</h4>
+<p class="text-[11px] text-outline">Sep 28, 2023 • 1.8 MB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">download</span>
+</div>
+</div>
+<!-- Report 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest border border-outline-variant hover:border-secondary transition-all cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-error-container/10 text-error flex items-center justify-center group-hover:bg-error group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">radiology</span>
+</div>
+<div class="flex-1">
+<h4 class="text-label-sm font-bold text-primary">Dating Ultrasound</h4>
+<p class="text-[11px] text-outline">Sep 15, 2023 • 5.2 MB</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary">download</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Maternity Care Timeline -->
+<section class="bg-surface-container-lowest rounded-[32px] p-8 shadow-sm border border-outline-variant/30">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Maternity Care Timeline</h3>
+<p class="text-label-sm text-outline">Tracking your milestones through all three trimesters</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Timeline Scrollable Area -->
+<div class="relative">
+<!-- Horizontal Line -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant/30 -translate-y-1/2 z-0"></div>
+<div class="relative z-10 flex justify-between gap-8 px-4">
+<!-- Milestone 1 (Past) -->
+<div class="flex flex-col items-center w-40 text-center">
+<div class="mb-4 text-label-sm text-outline font-bold">Week 4</div>
+<div class="w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center mb-4 border-4 border-surface shadow-md">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h4 class="text-label-sm font-bold text-primary">Confirmation</h4>
+<p class="text-[11px] text-outline mt-1">Visit Completed</p>
+</div>
+<!-- Milestone 2 (Current) -->
+<div class="flex flex-col items-center w-40 text-center scale-110">
+<div class="mb-4 text-label-sm text-secondary font-bold">Week 7</div>
+<div class="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center mb-4 border-4 border-secondary shadow-lg relative">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-secondary rounded-full border-2 border-surface animate-ping"></div>
+</div>
+<h4 class="text-label-sm font-bold text-primary">Fetal Heartbeat</h4>
+<p class="text-[11px] text-secondary font-bold mt-1">In Progress</p>
+</div>
+<!-- Milestone 3 (Upcoming) -->
+<div class="flex flex-col items-center w-40 text-center">
+<div class="mb-4 text-label-sm text-outline font-bold">Week 12</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-outline flex items-center justify-center mb-4 border-4 border-surface">
+<span class="material-symbols-outlined text-[20px]">biotech</span>
+</div>
+<h4 class="text-label-sm font-bold text-primary">NT Scan</h4>
+<p class="text-[11px] text-outline mt-1">Oct 24th</p>
+</div>
+<!-- Milestone 4 (Future) -->
+<div class="flex flex-col items-center w-40 text-center">
+<div class="mb-4 text-label-sm text-outline font-bold">Week 20</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-outline flex items-center justify-center mb-4 border-4 border-surface">
+<span class="material-symbols-outlined text-[20px]">monitor_heart</span>
+</div>
+<h4 class="text-label-sm font-bold text-primary">Anomaly Scan</h4>
+<p class="text-[11px] text-outline mt-1">Scheduled</p>
+</div>
+<!-- Milestone 5 (Future) -->
+<div class="flex flex-col items-center w-40 text-center">
+<div class="mb-4 text-label-sm text-outline font-bold">Week 24</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-outline flex items-center justify-center mb-4 border-4 border-surface">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+</div>
+<h4 class="text-label-sm font-bold text-primary">Glucose Test</h4>
+<p class="text-[11px] text-outline mt-1">Upcoming</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Quick Actions -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-primary text-on-primary rounded-2xl shadow-2xl flex items-center justify-center group hover:bg-secondary hover:scale-105 transition-all duration-300 z-50">
+<span class="material-symbols-outlined text-[32px] group-hover:rotate-90 transition-transform">add</span>
+</button>
+<script>
+        // Smooth interaction for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('shadow-md');
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('shadow-md');
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Initialize micro-interactions
+        console.log('MindPulse Dashboard Initialized');
+    </script>
+</body></html>
