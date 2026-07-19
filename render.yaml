@@ -1,0 +1,6 @@
+services:
+  - type: static
+    name: maternity-tracker
+    rootDir: maternity-tracker
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
